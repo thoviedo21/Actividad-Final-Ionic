@@ -1,6 +1,6 @@
 // src/App.tsx
 import React, { useEffect, useState } from 'react';
-import { Redirect, Route } from 'react-router-dom';
+import { Redirect, Route, Switch } from 'react-router-dom';
 import {
   IonApp,
   IonIcon,
@@ -44,8 +44,6 @@ import '@ionic/react/css/text-transformation.css';
 import '@ionic/react/css/flex-utils.css';
 import '@ionic/react/css/display.css';
 import '@ionic/react/css/palettes/dark.system.css';
-
-/* Theme variables */
 import './theme/variables.css';
 
 setupIonicReact();
@@ -61,54 +59,68 @@ const App: React.FC = () => {
     return () => unsubscribe();
   }, []);
 
+  if (!user) {
+    // Usuario no logueado: mostrar login/register
+    return (
+      <IonApp>
+        <IonReactRouter>
+          <IonRouterOutlet>
+            <Route path="/login" component={Login} exact />
+            <Route path="/register" component={Register} exact />
+            <Redirect exact from="/" to="/login" />
+          </IonRouterOutlet>
+        </IonReactRouter>
+      </IonApp>
+    );
+  }
+
+  // Usuario logueado: mostrar tabs + rutas protegidas
   return (
     <IonApp>
       <IonReactRouter>
-        <IonRouterOutlet>
-          {/* Rutas públicas */}
-          {!user && <Route path="/login" component={Login} exact />}
-          {!user && <Route path="/register" component={Register} exact />}
-          
-          {/* Redirigir a login si no hay usuario */}
-          {!user && <Redirect exact from="/" to="/login" />}
+        <IonTabs>
+          <IonRouterOutlet>
+            {/* Página principal / CRUD */}
+            <Route path="/home" component={Home} exact />
 
-          {/* Rutas protegidas */}
-          {user && <Route path="/home" component={Home} exact />}
-          {user && <Route exact path="/emanuel"><Emanuel /></Route>}
-          {user && <Route exact path="/maxi"><Maxi /></Route>}
-          {user && <Route exact path="/adrian"><Adrian /></Route>}
-          {user && <Route exact path="/vale"><Vale /></Route>}
+            {/* Páginas de estudiantes */}
+            <Route exact path="/emanuel" component={Emanuel} />
+            <Route exact path="/maxi" component={Maxi} />
+            <Route exact path="/adrian" component={Adrian} />
+            <Route exact path="/vale" component={Vale} />
 
-          {/* Redirección por defecto */}
-          {user && <Redirect exact from="/" to="/home" />}
-        </IonRouterOutlet>
+            {/* Redirección por defecto */}
+            <Redirect exact from="/" to="/home" />
+          </IonRouterOutlet>
 
-        {/* Tabs visibles solo si hay usuario logueado */}
-        {user && (
-          <IonTabs>
-            <IonTabBar slot="bottom">
-              <IonTabButton tab="emanuel" href="/emanuel">
-                <IonIcon icon={triangle} />
-                <IonLabel>Emanuel Montero</IonLabel>
-              </IonTabButton>
+          {/* Tabs visibles solo si hay usuario logueado */}
+          <IonTabBar slot="bottom">
+            <IonTabButton tab="home" href="/home">
+              <IonIcon icon={triangle} />
+              <IonLabel>Home</IonLabel>
+            </IonTabButton>
 
-              <IonTabButton tab="maxi" href="/maxi">
-                <IonIcon icon={ellipse} />
-                <IonLabel>Maxi Leguizamon</IonLabel>
-              </IonTabButton>
+            <IonTabButton tab="emanuel" href="/emanuel">
+              <IonIcon icon={triangle} />
+              <IonLabel>Emanuel Montero</IonLabel>
+            </IonTabButton>
 
-              <IonTabButton tab="adrian" href="/adrian">
-                <IonIcon icon={square} />
-                <IonLabel>Adrian Medrano</IonLabel>
-              </IonTabButton>
+            <IonTabButton tab="maxi" href="/maxi">
+              <IonIcon icon={ellipse} />
+              <IonLabel>Maxi Leguizamon</IonLabel>
+            </IonTabButton>
 
-              <IonTabButton tab="vale" href="/vale">
-                <IonIcon icon={triangle} />
-                <IonLabel>Vale Zarate</IonLabel>
-              </IonTabButton>
-            </IonTabBar>
-          </IonTabs>
-        )}
+            <IonTabButton tab="adrian" href="/adrian">
+              <IonIcon icon={square} />
+              <IonLabel>Adrian Medrano</IonLabel>
+            </IonTabButton>
+
+            <IonTabButton tab="vale" href="/vale">
+              <IonIcon icon={triangle} />
+              <IonLabel>Vale Zarate</IonLabel>
+            </IonTabButton>
+          </IonTabBar>
+        </IonTabs>
       </IonReactRouter>
     </IonApp>
   );

@@ -1,7 +1,10 @@
+// src/firebaseConfig.ts
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
-import { getFirestore } from "firebase/firestore"; // Firestore
+import { getFirestore } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
 
+/* Configuración de Firebase */
 const firebaseConfig = {
   apiKey: "AIzaSyDQPDVzjoWTC-FF7mzbqeKY1Q1iDeTFphE",
   authDomain: "myfirstapp-96b16.firebaseapp.com",
@@ -12,11 +15,12 @@ const firebaseConfig = {
   measurementId: "G-SXNJRB96EX"
 };
 
-// Inicializar Firebase
+/* Inicializar Firebase */
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 
-// Inicializar Firestore
+/* Inicializar Firestore y Auth */
 export const db = getFirestore(app);
+export const auth = getAuth(app);
 
 export default app;

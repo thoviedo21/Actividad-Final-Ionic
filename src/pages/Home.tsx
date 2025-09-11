@@ -40,6 +40,7 @@ const Home: React.FC = () => {
 
   return (
     <div>
+      <h1>WelcomePage</h1>
       <h1>CRUD con Firestore</h1>
 
       <div>
